@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator ni juaqs</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: #2d2d2d;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    #display {
+      width: 100%;
+      font-size: 20px;
+      padding: 15px;
+      background: #2d2d2d;
+      color: white;
+      border: none;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 70px);
+      gap: 10px;
+    }
+    button {
+      font-size: 18px;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #333;
+      color: white;
+      cursor: pointer;
+    }
+    button:active {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" readonly>
+    <div class="buttons">
+      <button onclick="pressKey('7')">7</button>
+      <button onclick="pressKey('8')">8</button>
+      <button onclick="pressKey('9')">9</button>
+      <button onclick="pressKey('/')">/</button>
+      <button onclick="pressKey('4')">4</button>
+      <button onclick="pressKey('5')">5</button>
+      <button onclick="pressKey('6')">6</button>
+      <button onclick="pressKey('*')">*</button>
+      <button onclick="pressKey('1')">1</button>
+      <button onclick="pressKey('2')">2</button>
+      <button onclick="pressKey('3')">3</button>
+      <button onclick="pressKey('-')">-</button>
+      <button onclick="pressKey('0')">0</button>
+      <button onclick="pressKey('.')">.</button>
+      <button onclick="pressKey('=')">=</button>
+      <button onclick="pressKey('+')">+</button>
+      <button onclick="pressKey('C')">C</button>
+    </div>
+  </div>
+
+  <!-- Hidden audio (replace song.mp3 with your file path) -->
+  <audio id="song" src="mig.mp3"></audio>
+
+  <script>
+    const TYPING_SPEED = 150;
+    const lyrics = [
+      ["oo nga pala", 2000],
+      ["hindi nga pala tayo", 1000],
+      ["hanggang dito lang ako", 400],
+      ["nangangarap na mapasayo", 400],
+    ];
+
+    let displayingLyrics = false;
+    let currentLineIndex = 0;
+    let currentCharIndex = 0;
+
+    const display = document.getElementById("display");
+    const song = document.getElementById("song");
+
+    function pressKey(key) {
+      if (displayingLyrics) return;
+
+      if (key === "=") {
+        startLyrics();
+      } else if (key === "C") {
+        display.value = "";
+      } else {
+        display.value += key;
+      }
+    }
+
+    function startLyrics() {
+      displayingLyrics = true;
+      currentLineIndex = 0;
+      currentCharIndex = 0;
+      display.value = "";
+
+      // Play music when "=" is pressed
+      song.currentTime = 0; // restart song
+      song.play();
+
+      typeLyric();
+    }
+
+    function typeLyric() {
+      if (currentLineIndex < lyrics.length) {
+        let [line, pauseTime] = lyrics[currentLineIndex];
+        if (currentCharIndex < line.length) {
+          display.value += line[currentCharIndex];
+          currentCharIndex++;
+          setTimeout(typeLyric, TYPING_SPEED);
+        } else {
+          currentLineIndex++;
+          currentCharIndex = 0;
+          if (currentLineIndex < lyrics.length) {
+            setTimeout(() => {
+              display.value = "";
+              typeLyric();
+            }, pauseTime);
+          } else {
+            displayingLyrics = false;
+          }
+        }
+      } else {
+        displayingLyrics = false;
+      }
+    }
+  </script>
+</body>
+</html>
